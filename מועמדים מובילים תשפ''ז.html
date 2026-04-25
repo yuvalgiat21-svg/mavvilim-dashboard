@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גוף המובילים תשפ"ז — דשבורד</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f18;
+  --surface: #14172200;
+  --card: #1a1e2e;
+  --card2: #1f2435;
+  --border: #2a2f45;
+  --accent: #f5a623;
+  --accent2: #e8471d;
+  --green: #4caf7d;
+  --yellow: #f5c842;
+  --red: #e05c5c;
+  --text: #e8eaf2;
+  --muted: #6b7194;
+  --tag-bg: #252a40;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: #10131f;
+  border-bottom: 1px solid var(--border);
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+.topbar-title span { color: var(--accent); }
+.topbar-count {
+  background: linear-gradient(135deg,var(--accent),var(--accent2));
+  color: #fff;
+  font-size: 12px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px;
+}
+
+/* ── VIEW TABS ── */
+.view-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 22px 30px 0;
+  border-bottom: 1px solid var(--border);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'Heebo', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-bottom: none;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -1px;
+}
+.tab-btn.active {
+  color: var(--accent);
+  background: var(--bg);
+  border-color: var(--border);
+  border-bottom-color: var(--bg);
+}
+.tab-btn:hover:not(.active) { color: var(--text); }
+
+/* ── MAIN CONTENT ── */
+.main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 28px 30px 60px;
+}
+
+/* ── SEARCH / FILTER ── */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  color: var(--text);
+  font-family: 'Heebo', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--muted); }
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Heebo', sans-serif;
+  font-size: 13px; font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(245,166,35,0.08); }
+
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-align: center;
+}
+.stat-num { font-size: 32px; font-weight: 900; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+/* ══ VIEW 1: CANDIDATES ONLY ══ */
+#view-candidates .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+.cand-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  overflow: hidden;
+}
+.cand-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 55%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  border-radius: 0 16px 0 0;
+}
+.cand-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(245,166,35,0.07);
+  border-color: rgba(245,166,35,0.3);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.num-badge {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.cand-name { font-size: 16px; font-weight: 700; }
+.cand-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag {
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px; color: #b0b5cc;
+  padding: 3px 10px;
+}
+.tag.hi {
+  background: rgba(245,166,35,0.1);
+  border-color: rgba(245,166,35,0.3);
+  color: var(--accent); font-weight: 600;
+}
+.quote {
+  font-size: 12.5px; color: #7a8099;
+  line-height: 1.7;
+  border-right: 2px solid rgba(245,166,35,0.3);
+  padding-right: 10px;
+  font-style: italic;
+}
+
+/* ══ VIEW 2: RECOMMENDATIONS ONLY ══ */
+#view-recs .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+.rec-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rec-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(0,0,0,0.2);
+}
+.rec-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.rec-name { font-size: 17px; font-weight: 800; }
+.rec-chips { display: flex; flex-direction: column; gap: 10px; }
+.rec-chip {
+  background: var(--card2);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.rec-chip-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.recommender { font-size: 12px; font-weight: 700; color: var(--accent); }
+.rec-level {
+  font-size: 11px; font-weight: 700;
+  padding: 2px 10px; border-radius: 20px;
+}
+.rec-level.yes { background: rgba(76,175,125,0.15); color: var(--green); }
+.rec-level.maybe { background: rgba(245,200,66,0.15); color: var(--yellow); }
+.rec-level.no { background: rgba(224,92,92,0.15); color: var(--red); }
+.rec-text { font-size: 12px; color: var(--muted); line-height: 1.65; }
+
+/* ══ VIEW 3: COMBINED ══ */
+#view-combined .combo-list { display: flex; flex-direction: column; gap: 22px; }
+.combo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.combo-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.25); }
+
+/* combo header */
+.combo-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: #1e2236;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.combo-num {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+.combo-avatar {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.combo-name-area { flex: 1; }
+.combo-name { font-size: 18px; font-weight: 800; }
+.combo-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.combo-badges { display: flex; gap: 6px; align-items: center; }
+.badge-recs {
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--accent);
+  font-size: 12px; font-weight: 700;
+  padding: 3px 12px; border-radius: 20px;
+}
+.badge-norecs {
+  font-size: 12px; color: var(--muted);
+  padding: 3px 12px;
+}
+.chevron {
+  font-size: 18px; color: var(--muted);
+  transition: transform 0.25s;
+}
+.combo-card.open .chevron { transform: rotate(180deg); }
+
+/* combo body */
+.combo-body { display: none; }
+.combo-card.open .combo-body { display: grid; grid-template-columns: 1fr 1fr; }
+
+.combo-section {
+  padding: 20px 22px;
+}
+.combo-section + .combo-section {
+  border-right: 1px solid var(--border);
+}
+.section-label {
+  font-size: 10px; font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.section-label::after { content:''; flex:1; height:1px; background: rgba(245,166,35,0.2); }
+
+/* self form */
+.form-field { margin-bottom: 12px; }
+.form-q { font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+.form-a { font-size: 13px; color: var(--text); line-height: 1.65; }
+
+/* recs in combined */
+.combo-rec { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.combo-rec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.combo-rec-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.combo-rec-name { font-size: 13px; font-weight: 700; color: var(--accent); }
+.combo-rec-text { font-size: 12px; color: var(--muted); line-height: 1.65; }
+.no-recs-note { font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* ══ MODAL ══ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5,7,15,0.82);
+  backdrop-filter: blur(6px);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: #181c2e;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.22s ease;
+}
+@keyframes modalIn {
+  from { opacity:0; transform: translateY(16px) scale(0.97); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: #181c2e;
+  z-index: 10;
+  border-radius: 22px 22px 0 0;
+}
+.modal-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.modal-num {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+.modal-name { font-size: 20px; font-weight: 900; }
+.modal-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.modal-close {
+  margin-right: auto;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--text); border-color: var(--accent); }
+
+.modal-body { padding: 22px 24px 28px; }
+
+.modal-section {
+  margin-bottom: 22px;
+}
+.modal-q {
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(245,166,35,0.15);
+}
+.modal-a {
+  font-size: 14px; color: var(--text);
+  line-height: 1.8;
+}
+.modal-a.muted { color: var(--muted); font-style: italic; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+
+/* click hint on card */
+.cand-card { cursor: pointer; }
+.click-hint {
+  font-size: 11px; color: var(--muted);
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 5px;
+}
+.click-hint::before { content: '↗'; font-size: 12px; color: var(--accent); }
+
+/* hidden */
+.hidden { display: none !important; }
+.view-section { display: none; }
+.view-section.active { display: block; }
+
+/* responsive */
+@media(max-width: 768px) {
+  .topbar { padding: 0 16px; }
+  .main { padding: 20px 16px 50px; }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .combo-body { grid-template-columns: 1fr !important; }
+  .combo-section + .combo-section { border-right: none; border-top: 1px solid var(--border); }
+  .view-tabs { padding: 16px 16px 0; gap:4px; }
+  .tab-btn { font-size: 13px; padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-title">פנימיית מבואות ים · גוף <span>המובילים</span> תשפ"ז</div>
+  <div class="topbar-count">30 מועמדים</div>
+</div>
+
+<!-- TABS -->
+<div class="view-tabs">
+  <button class="tab-btn active" onclick="switchView('candidates', this)">📋 טפסי מועמדים</button>
+  <button class="tab-btn" onclick="switchView('recs', this)">⭐ המלצות צוות</button>
+  <button class="tab-btn" onclick="switchView('combined', this)">🔗 תצוגה משולבת</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">30</div>
+      <div class="stat-label">מועמדים</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-recs-yes">—</div>
+      <div class="stat-label">קיבלו המלצה</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-recs-maybe">—</div>
+      <div class="stat-label">לא בטוח</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-recs-no">—</div>
+      <div class="stat-label">לא ממליץ</div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <input class="search-box" id="searchBox" type="text" placeholder="חיפוש לפי שם..." oninput="doSearch()">
+    <button class="filter-btn active" id="fAll" onclick="setFilter('all', this)">הכל</button>
+    <button class="filter-btn" id="fRec" onclick="setFilter('rec', this)">עם המלצות</button>
+    <button class="filter-btn" id="fNoRec" onclick="setFilter('norec', this)">ללא המלצות</button>
+  </div>
+
+  <!-- VIEW: CANDIDATES -->
+  <div id="view-candidates" class="view-section active">
+    <div class="grid" id="grid-candidates"></div>
+  </div>
+
+  <!-- VIEW: RECOMMENDATIONS -->
+  <div id="view-recs" class="view-section">
+    <div class="grid" id="grid-recs"></div>
+  </div>
+
+  <!-- VIEW: COMBINED -->
+  <div id="view-combined" class="view-section">
+    <div class="combo-list" id="grid-combined"></div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ─────────── DATA ─────────── */
+const CANDIDATES = [
+  {id:1, name:"יעקב לב", date:"18.04 · 19:09",
+   why:"אני רוצה לדעת להנהיג ולקבל בטחון מול קהל",
+   good_leader:"אחד שנגיד אם יש תחרות בין שני קבוצות לא מסתכל עם מי הכי הכי חזק או ניצח אלא על האחד שרואה מי הכי ניסה",
+   value:"עק",
+   unique:"הנהגה",
+   notes:"",
+   tags:["הנהגה","ביטחון עצמי","מול קהל"],
+   color:"rgba(239,83,80,0.15)", tc:"#ef5350", init:"יל"},
+
+  {id:2, name:"ליאל נביליצה", date:"18.04 · 19:23",
+   why:"בשלוש השנים שהייתי פה תמיד רציתי להיות מובילה, הם תמיד היו קרובים בישבילי ונתנו לי מלא השראה",
+   good_leader:"מוביל טוב בקבוצה זה מוביל שיכול לקחת על עצמו אחריות, שתמיד עוזר לקבוצה ושתמיד מוכן לאתגרים",
+   value:"אחים גדולים שדואגים ועוזרים, נותניי השראה וקצת מבט ופרטים לשנים הבאות של החניכים על ידי שיתוף יופ יומי",
+   unique:"בגוף הייתי תורמת את כל כולי, הייתי מקדישה את כל הזמן החופשי שלי כדי לקדם אוצי ולהיות עם החניכים, הייתי עוזרת להם ומעודדת אותם והייתי פעילה בהמצעת פעיליות",
+   notes:"אני ממש ישמח אם אני יתקבל לגוף המובילים, עוד מכיתה ז חלמתי על זה אבל גם אם לא אני בכל מקרה יעריך שהתבננו בטופס שלי",
+   tags:["השראה","אחריות","פעילויות"],
+   color:"rgba(171,71,188,0.15)", tc:"#ab47bc", init:"לנ"},
+
+  {id:3, name:"אלי יורן", date:"18.04 · 19:27",
+   why:"בגלל שאני רוצה לתרום לכפר ואני אוהבת לעבוד עם השכבות הצעירות",
+   good_leader:"מוביל שיודע להקשיב להציע עזרה יודע לעבוד בקבוצה",
+   value:"כבוד לאנשי הצוות ולדעת לעבוד עם אנשים שונים ממך",
+   unique:"ההקשבה שלי והיצירתיות שלי לפעילויות ופתרונות",
+   notes:"",
+   tags:["הקשבה","יצירתיות","עבודת צוות"],
+   color:"rgba(66,165,245,0.15)", tc:"#42a5f5", init:"אי"},
+
+  {id:4, name:"עמרם נתן אבנר", date:"18.04 · 19:34",
+   why:"אני תמיד רציתי ללמוד איך להנהיג קבוצה ולהיות עם יותר ביטחון עצמי ואני אוהב להעביר פעילויות",
+   good_leader:"מוביל קבוצה טוב בעיניי זה מישהו שיודע גם איך להיות חבר טוב של חנוך וגם להיות המוביל שלו ולא רק קשוח",
+   value:"אני יכול לעשות פעילויות כיפיות ומיוחדות ולבלות זמן עם החניכים הצעירים בפנימיה",
+   unique:"התרומה שלי לגוף היא הערכים שלי המסירות שלי שאני עוד משהו אני עושה אותו עד הסוף אני בן אדם חיובי ואני רוצה לעשות הכי טוב לחניכים שלי ולגוף עצמו",
+   notes:"",
+   tags:["ביטחון עצמי","פעילויות","חיוביות"],
+   color:"rgba(102,187,106,0.15)", tc:"#66bb6a", init:"עא"},
+
+  {id:5, name:"יסמין כהן", date:"18.04 · 19:56",
+   why:"כדי להוביל ולקבל ביטחון עצמי לעמוד מול קהל ובשביל האחראיות",
+   good_leader:"בן אדם עם כריזמה איכפתי ועם רצון עז לעשות את הדבר הזה בכיף",
+   value:"אני חושבת שהערך שהכי חשוב לי זה עזרה לזולת, החלק של תמיד לחפש איפה לעזור ולתרום",
+   unique:"אני חושבת שאני יבוא עם רצון ואכפתיות, אני חושבת שאני יכולה לתרום בכך שאני יהיה מקום לשתף ומקום בטוח",
+   notes:"",
+   tags:["עזרה לזולת","מקום בטוח","אכפתיות"],
+   color:"rgba(255,167,38,0.15)", tc:"#ffa726", init:"יכ"},
+
+  {id:6, name:"אביחי גרינברג", date:"18.04 · 19:56",
+   why:"כי אני חושב שאני יכול להתאים לגוף ולהשפיע על חניכים לטובה",
+   good_leader:"ערכים ושיתוף פעולה. כשאני אעביר פעולה שילדים יכבדו אחד את השני ולא התפרצו אחד לשני וישתפו פעולה",
+   value:"ללמד אותם לקבל את האחר ולכבד את כולם",
+   unique:"אני חושב שאני מאוד יצירתי ואני אוכל להוסיף בזה הרבה",
+   notes:"",
+   tags:["ערכים","שיתוף פעולה","יצירתיות"],
+   color:"rgba(239,83,80,0.15)", tc:"#ef5350", init:"אג"},
+
+  {id:7, name:"אריאל קיסוס", date:"18.04 · 20:07",
+   why:"אני מעוניין להיות בגוף המוביל כי אני רוצה לקבל יותר ביטחון מול אנשים ואני רוצה לתת לילדים את הערכים שאני קיבלתי ולהיות כמו אח גדול שיכול לעזור להם בעל דבר",
+   good_leader:"מוביל קבוצה זה איש שהוא סוחף אנשים אחריו, איש שיכול להיות כמו אח גדול שעוזר להם בכל מה שהם צריכים",
+   value:"אני אוכל להוסיף להם את כבוד האדם, בגרות ואת הרצון לעשיה כי הם הערכים הבולטים שלי ואני חושב שזה חשוב שיהיה לילדים אחרים",
+   unique:"התרומה הייחודית תיהיה כמו אח גדול בשבילם שאני יהיה בשבילם לכל מה שצריך",
+   notes:"יש לי ניסיון עם ילדים עבדתי בקיץ בקייטנה של ילדים",
+   tags:["כבוד האדם","בגרות","ניסיון קייטנה"],
+   color:"rgba(38,166,154,0.15)", tc:"#26a69a", init:"אק"},
+
+  {id:8, name:"רומי זגורי", date:"18.04 · 20:34",
+   why:"כי אני רוצה להעביר את הערכים שלי כמו שקיבלתי מהמובילים שלי ולהמשיך אותם לחיניכים שלי",
+   good_leader:"שיהיה תמיד נוכח וזמין לחניכים שלו",
+   value:"התנדבות",
+   unique:"אני אהיה בן אדם שעומד במילה שלו ומבצע מה שצריך לבצע",
+   notes:"",
+   tags:["עמידה במילה","התנדבות","נוכחות"],
+   color:"rgba(171,71,188,0.15)", tc:"#ab47bc", init:"רז"},
+
+  {id:9, name:"מאיה מורנו", date:"18.04 · 21:00",
+   why:"כדי שזה יעזור לי לעמוד מול קהל ולקבל יותר ביטחון עצמי",
+   good_leader:"מישהו עם ביטחון עצמי שיודע להוביל ולהכיל את החניכים שיתן להם ערכים טובים",
+   value:"הערך הנוסף שאני יכולה להביא זה אכפתיות אני אהיה שם תמיד בשביל מי שירצה לשתף ואתן להם תחושה של פתיחות וביטחון איתי",
+   unique:"אחריות ויכולת לעבוד בצוות ואני תמיד משתדלת לעשות את הכי טוב שלי",
+   notes:"",
+   tags:["אכפתיות","פתיחות","ביטחון"],
+   color:"rgba(66,165,245,0.15)", tc:"#42a5f5", init:"ממ"},
+
+  {id:10, name:"שחר טוילי", date:"18.04 · 21:12",
+   why:"כדי לעזור לילדים ולהיות כמו אחותם הגדולה פה בכפר ושידעו שיש להם על מי לסמוך",
+   good_leader:"כזה שיודע להוביל ולהשתלט על סיטואציות מסוימות",
+   value:"מישהו שאפשר תמיד לדבר איתו, סמכות",
+   unique:"שאני תמיד בשביל כולם ושאני מצחיקה אז אוכל לעודד כשקשה",
+   notes:"",
+   tags:["סמכות","הומור","אחות גדולה"],
+   color:"rgba(102,187,106,0.15)", tc:"#66bb6a", init:"שט"},
+
+  {id:11, name:"יהלי שאול", date:"18.04 · 21:14",
+   why:"כי אני רוצה לעזור לתמוך בילדים ולהיות כמו אחותם הגולה כאן ולעזור לתמוך ולהעביר פעילויות כי אני ממש אוהבת להתעסק עם נוער וילדים",
+   good_leader:"מוביל טוב זה מוביל שהוא יודע לעזור כשצריך שהוא יודע לשמח כשצריך מוביל שהוא יודע להיות בשבילך כשצריך לא משנה באיזה מצב כי הוא המוביל שלך",
+   value:"שאני תמיד הביא את מי שאני ונגרום לכולם להיות שמחים כשצריך ואלמד אותם ערכים טובים",
+   unique:"שאני תמיד אהיה שם בשביל כולם לא משנה מה ואצחיק אותם תמיד",
+   notes:"אין",
+   tags:["שמחה","ערכים","זמינות"],
+   color:"rgba(255,167,38,0.15)", tc:"#ffa726", init:"יש"},
+
+  {id:12, name:"אברהם געאן", date:"18.04 · 21:20",
+   why:"בגלל שזה יהיה ממש חוויה להכיר ילדים משכבות נמוכות ממני להכיר ילדים ולהתחבר אליהם",
+   good_leader:"בעיניי מוביל קבוצה טוב הוא אדם שיודע להקשיב לכולם לעזור לתמוך ולתת דוגמה אישית הוא דואג שכל אחד ירגיש חלק מהקבוצה ומנסה לפתור בעיות בצורה רגועה וחכמה",
+   value:"אני יוכל להעניק להם ביטחון אהבה ובן אדם שהם יכולים לשמוח עליו",
+   unique:"התרומה הייחודית שלי לגוף המובילים תהיה היכולת שלי להקשיב לאחרים לעזור כשצריך ולשמור על אווירה טובה אני יודע לעבוד עם אנשים לקחת אחריות ולא לוותר גם כשקשה",
+   notes:"",
+   tags:["הקשבה","אהבה","אחריות"],
+   color:"rgba(239,83,80,0.15)", tc:"#ef5350", init:"אג"},
+
+  {id:13, name:"מאי לוי", date:"18.04 · 21:21",
+   why:"אני רוצה לדעת שיצאתי מפה והשפעתי על אנשים",
+   good_leader:"כזה שלא שופט אותך לא משנה מה",
+   value:"אהבה ללא תנאים",
+   unique:"החשיבה שלי",
+   notes:"",
+   tags:["אהבה ללא תנאים","חשיבה","השפעה"],
+   color:"rgba(38,166,154,0.15)", tc:"#26a69a", init:"מל"},
+
+  {id:14, name:"שירה סויסה", date:"18.04 · 21:23",
+   why:"אני רוצה לתת דוגמא אישית לילדים ולעזור להם להתאקלם פה יותר טוב",
+   good_leader:"בעיניי מוביל קבוצה טוב זה בן אדם שיודע להקשיב להכיל ולעזור לחניכים",
+   value:"אהבה ללא גבולות",
+   unique:"התרומה שלי זה שאני יאהב אותם באמת ויכיל אותם וישמש להם דוגמא",
+   notes:"אני ממש רוצה להיות בגוף הזה אני עברתי שינוי מתחילת שנה ומהשנים הקודמות ואני חושבת שבאמת מגיע לי להיות שם ולתרום",
+   tags:["אהבה","דוגמה אישית","שינוי אישי"],
+   color:"rgba(171,71,188,0.15)", tc:"#ab47bc", init:"שס"},
+
+  {id:15, name:"אבישי מוקיטים", date:"18.04 · 21:23",
+   why:"אני רוצה להשפיע על הכפר ואני חושב שיש לי הרבה לתת",
+   good_leader:"מישהו שיכול להוביל קבוצה מבלי לצעוק מדבר בכבוד",
+   value:"אני יביא לגוף כבוד עצמי וקבוצתי לדעת לעזור לחבר מבלי לבקש עזרה",
+   unique:"אני יכול להביא כבוד לאדם ערכים טובים ואני יכול להיות דמות למופת מאוד טובה",
+   notes:"אין לי",
+   tags:["כבוד","דמות למופת","ביטחון עצמי"],
+   color:"rgba(66,165,245,0.15)", tc:"#42a5f5", init:"אמ"},
+
+  {id:16, name:"אולי חדד", date:"18.04 · 22:22",
+   why:"כי אני רצה ליות דמות להשראה",
+   good_leader:"מוביל שבה הרבה לכבואי אורות",
+   value:"אאבת חינם",
+   unique:"הנרגיה טובה",
+   notes:"",
+   tags:["השראה","אנרגיה טובה"],
+   color:"rgba(102,187,106,0.15)", tc:"#66bb6a", init:"אח"},
+
+  {id:17, name:"צופיה רבינוביץ", date:"18.04 · 22:22",
+   why:"אני מעוניינת כי אני רוצה לתרום לכפר יש לי ניסיון בהדרכה ואני רוצה לעבוד עם החניכים הצעירים של הכפר",
+   good_leader:"שיראה דוגמה אישית ובאמת התנהג ככה שיוכל להתאים את עצמו לסיטואציות",
+   value:"אכפתיות וכבוד",
+   unique:"אני חושבת שאני יצירתית דעתנית מביאה אנרגיות טובות חושבת שיש לי יכולה הובלה",
+   notes:"",
+   tags:["ניסיון הדרכה","יצירתיות","אכפתיות"],
+   color:"rgba(255,167,38,0.15)", tc:"#ffa726", init:"צר"},
+
+  {id:18, name:"שגב ערמי", date:"18.04 · 22:32",
+   why:"אני חושב שאני יכול להוביל קבוצה ושיש לי את היכולת להתחבר לקבוצה ולהוביל שינוי",
+   good_leader:"מוביל קבוצה טוב בעיניי זה מישהו שאני מסתכל אליו ואני רוצה להיות כמוהו שעוזר לכולם, מהווה דוגמה אישית, מודל לחיקוי",
+   value:"עזרה, קבלת האחר, שיתוף פעולה, לכבד את כל האנשים שמסביב",
+   unique:"לאחד את כולם, לעבוד בשיתוף פעולה, חשיבות ערך הקבוצה",
+   notes:"",
+   tags:["איחוד קבוצה","דוגמה אישית","שיתוף פעולה"],
+   color:"rgba(239,83,80,0.15)", tc:"#ef5350", init:"שע"},
+
+  {id:19, name:"רפאל דינקו", date:"18.04 · 23:10",
+   why:"רוצה להוביל לחניכים כמו שהמובילים שלי למדו אותי ולהשפיע יותר בכפר. להיות אח גדול ותומך לחניכים",
+   good_leader:"מישהו שאפשר לסמוך עליו שאפשר להיות בטוחים בסביבתו מישהו שנותן דוגמא אישית טובה ואדם מלמד שתמיד שם",
+   value:"אני יכול להעניק להם את ערך החברות הכבוד וההתנדבות",
+   unique:"להביא את האווירה הטובה לעלות תמורל ולהביא חיווך",
+   notes:"לא תודה",
+   tags:["חברות","אח גדול","התנדבות"],
+   color:"rgba(38,166,154,0.15)", tc:"#26a69a", init:"רד"},
+
+  {id:20, name:"מישל בייקין", date:"19.04 · 10:17",
+   why:"אני מאוד מחוברת לאנשים משנים יותר קטנים ואני מאוד רוצה לעשות להם פעילויות ולהיות כמו אחות גדולה",
+   good_leader:"שולט יודע להתמודד עם בעיות",
+   value:"בטיחות ושמחה",
+   unique:"להעניק לילדים בטוחות, השראה, ועזרה",
+   notes:"אין",
+   tags:["בטיחות","שמחה","אחות גדולה"],
+   color:"rgba(171,71,188,0.15)", tc:"#ab47bc", init:"מב"},
+
+  {id:21, name:"אלרואי שיטרית", date:"19.04 · 17:07",
+   why:"אני מנוסה בתחום ההדרכה ואני חושב שאני יוכל לתרום המון",
+   good_leader:"מנהיג אנשים לערכים טובים",
+   value:"את הערכים שלי ואהבה לדברים שאני אוהב",
+   unique:"אני יכול להתחבר לחניכים מכל הדברים שאני אוהב, ולעזור לאנשים אחרים בהתלבטויות בכללי",
+   notes:"",
+   tags:["ניסיון הדרכה","ערכים","חיבור"],
+   color:"rgba(66,165,245,0.15)", tc:"#42a5f5", init:"אש"},
+
+  {id:22, name:"מאור ארונוב", date:"19.04 · 18:41",
+   why:"כדי להיות אח גדול לחניכים שלי ולהבות השראה",
+   good_leader:"מתמיד בחניכים עושה פעילויות כל שבוע עושה כיבוי אורות",
+   value:"רצון לעשות כל מיני דברים גם עם לא בהכרח יש לך קבוצה ולתרום יותר",
+   unique:"לעזור לחניכים יותר לבטא את עצמם ולעזור להם להתפתח בפנימייה",
+   notes:"",
+   tags:["השראה","התפתחות","עשייה"],
+   color:"rgba(102,187,106,0.15)", tc:"#66bb6a", init:"מא"},
+
+  {id:23, name:"מיכאל שמיר", date:"19.04 · 21:22",
+   why:"להרגיש חלק להיות עם החניכים בכפר",
+   good_leader:"מוביל טוב לדעתי מוביל שמשקיע שבא עושה פעולות ולכיבוי אורות שאפשר לסמוך עליו שהיה כמו בני ואביגיל שהם כמו אחים גדולים בישבילי שאפשר לספר להם הכול",
+   value:"הערך שאני יכול להעניק לחניכים אחרים כמו למשל כבוד האדם ומנהיגות",
+   unique:"לתת יותר הרגשה שייכות לגוף",
+   notes:"ממש חשוב לי להיות בגוף הזה אני מוכן לתת הכול בישביל הגוף",
+   tags:["שייכות","מנהיגות","כבוד האדם"],
+   color:"rgba(255,167,38,0.15)", tc:"#ffa726", init:"מש"},
+
+  {id:24, name:"אדווה שדה", date:"19.04 · 21:24",
+   why:"כי אני אוהבת להיות בעשייה ואני יודעת שאני אתרום מעצמי חלק גדול בגוף וגם להכיר אנשים חדשים בכפר ולחוות חוויות",
+   good_leader:"מוביל שאכפת לו מהקבוצה שמשמש דוגמא רואה את האחר ומעביר את הערכים שלו ואוהב את מה שהוא עושה",
+   value:"אני חניכה מאוד מאוד אחראית ולוקחת פרויקטים ובגלל זה הערך המוסף שאני אתן לחניכים הוא דמות לקחת ממנה דוגמה",
+   unique:"אני מאוד יצירתית ובפרויקטים אני יכולה להציע רעיונות מאוד טובים",
+   notes:"תודה רבה מקווה להתקבל",
+   tags:["יצירתיות","אחריות","דוגמה אישית"],
+   color:"rgba(239,83,80,0.15)", tc:"#ef5350", init:"אש"},
+
+  {id:25, name:"איתמר דוידוב", date:"20.04 · 09:58",
+   why:"כי אני רוצה לעשות משהו משמעותי בפנימייה ולקחת חלק פעיל בכפר ולעזור לילדים ששנים מתחתיי",
+   good_leader:"מוביל ששם בשבילך נגיד אתה עצוב והוא שואל אותך מה קרה ועוזר לך ושהוא חושב על החניכים ומשקיע מהזמן שלו בשבילם",
+   value:"אני יכל להיות להם כמו אח נגיד להיות שם תמיד בשבילם ולדבר איתם להעביר להם פעילות כפיות שישחררו אותם קצת יעשו להם טוב ולנסות להיות הכי טוב בשבילם",
+   unique:"מי שאני אני פשוט יעשה כל מה שאפשר כדי לשפר את הגוף ולתרום בכל מה שצריך ולשפר דברים שם ולחשוב על רעיונות חדשים ולעזור",
+   notes:"",
+   tags:["משמעות","פעילויות","חדשנות"],
+   color:"rgba(38,166,154,0.15)", tc:"#26a69a", init:"אד"},
+
+  {id:26, name:"יהב אריאלי", date:"20.04 · 10:10",
+   why:"אני רוצה להיות חלק מהגוף ולקחת חלק משמעותי מאוד בפנימיה ולתת את כל מה שאני יכל בשביל הגוף",
+   good_leader:"אחד שמכבד את החניכים שלו ושיודע מתי יש צחוקים ומתי יש חאלס נגיד אצלנו יש את נועה ואת ורותם הן ממש מכבדות אותנו וגם תמיד יש צחוקים אבל בשיחות קבוצה וכאלה הן יודעות מתי לעצור",
+   value:"אני חושב שאני אוכל להביא דוגמא אישית לחניכים שלי",
+   unique:"אני אגרום לגוף הזה להיות יותר טוב אעזור כמה שאוכל ואשתדל לעשות את ההכי טוב שלי ואשקיע מהזמן שלי לחניכים",
+   notes:"",
+   tags:["כבוד","דוגמה אישית","השקעה"],
+   color:"rgba(171,71,188,0.15)", tc:"#ab47bc", init:"יא"},
+
+  {id:27, name:"נועה ערד", date:"20.04 · 17:29",
+   why:"כי בא לי לקחת חלק ולהוביל ילדים כמו שהמובילים שלי מובילים אותי",
+   good_leader:"מישהו שיודע גם לתת דוגמא אישית ולהיות קשוח ומקצועי וגם להיות אכפתי ומכיל ומישהו שיוצר אווירה טובה בקבוצה",
+   value:"אני יכולה להעניק להם ערכים וכלים לחיים וללמד אותם להיות אופטימים ולהסתכל על הטוב",
+   unique:"שמחת חיים וכיף ורצינות",
+   notes:"אני ממש ממש אשמח להצטרף לגוף תודה רבה על ההזדמנות",
+   tags:["אופטימיות","שמחת חיים","ערכים"],
+   color:"rgba(66,165,245,0.15)", tc:"#42a5f5", init:"נע"},
+
+  {id:28, name:"לירם נמר", date:"21.04 · 00:27",
+   why:"לתת השפעה טובה על החניכים וקשר יותר טוב לשכבות צעירות ממני",
+   good_leader:"מוביל שנותן הרגשה שאפשר לספר לו הכל",
+   value:"עוד מישהו שהם יוכלו לדבר איתו ולהרגיש בנוח",
+   unique:"הרצון להביא מעצמי עוד כל פעם",
+   notes:"",
+   tags:["קשר אישי","נגישות","השפעה"],
+   color:"rgba(102,187,106,0.15)", tc:"#66bb6a", init:"לנ"},
+
+  {id:29, name:"אדית סלע", date:"21.04 · 00:27",
+   why:"אני רוצה להשמש כאחות גדולה לחניכים צעירים יותר לעזור ולהיות שם בשבילם ולהעביר ערכים והלשפיע לטובה",
+   good_leader:"לדעתי מוביל שנמצא שם בשביל החניכים שלו נגיש ושמשמש דוגמה אמיתית ולא הצגה ועומד במילה שלו",
+   value:"אחראיות כלפיי עצמך הקבוצה שלך והמחויבויות שלך, אמפתיה לגם לאנשים שלא בהכרח קרובים אלייך, נחישות למטרות שהצבת לעצמך, סבלנות כלפיי עצמך ודברים שאתה לא יכול בהכרח לשלוט בהם",
+   unique:"אני יודעת שיש לי את המסוגלות להשקיע בפרוייקטים שאני בוחרת לעצמי ושיש לי את הרצון לתרום ולהשפיע",
+   notes:"",
+   tags:["אמפתיה","נחישות","אחריות"],
+   color:"rgba(255,167,38,0.15)", tc:"#ffa726", init:"אס"},
+
+  {id:30, name:"מאיה קליינר", date:"21.04 · 10:15",
+   why:"אני מעוניינת להיות בגוף המובילים כי חשוב לי לקחת חלק ולהשפיע לטובה על הסביבה שלי. אני רוצה לעזור לאחרים, להוביל פעילויות ולפתח את היכולות שלי",
+   good_leader:"מוביל קבוצה טוב הוא אחד שיכול לשמש דוגמה, להוביל, להשתלט על קבוצה, לעזור לאחרים שקשה",
+   value:"אני יכולה לתת לחניכים תחושת ביטחון ושייכות, להקשיב ולעזור כשצריך ולהיות עבורם דוגמה טובה שמעודדת אותם להאמין בעצמם ולהתפתח",
+   unique:"התרומה הייחודית שלי היא היכולת להקשיב באמת ולהתחבר לחניכים, כך שהם ירגישו בנוח לשתף ולהיעזר בי",
+   notes:"",
+   tags:["ביטחון ושייכות","הקשבה","דוגמה"],
+   color:"rgba(38,166,154,0.15)", tc:"#26a69a", init:"מק"},
+];
+
+// Recommendations
+const RECS_RAW = [
+  {on:"אריאל קיסוס", by:"עילי בלוססקי", level:"yes", text:"אריאל מתאים להובלה: דוגמה אישית, משמעת עצמית, אחריות ויוזמה. עמד במצבי לחץ, בעל יכולת חיבור גבוהה, מוביל מתוך הקשבה ורגישות. בחירה נכונה לגוף."},
+  {on:"שגב ערמי", by:"רותם לוי", level:"yes", text:"חברתי, עוזר לאחרים ואחראי מאוד. מאמינה בו מאוד."},
+  {on:"יהב אריאלי", by:"נועה גרנות", level:"yes", text:"ילד אחראי, עוזר לאחרים וחברותי מאוד. מתאים מאוד ויכול להוסיף לגוף."},
+  {on:"יהב אריאלי", by:"רותם לוי", level:"yes", text:"ילד טוב, אחראי, חברתי. סומכת עליו ומאמינה שיוסיף מאוד לגוף."},
+  {on:"שגב ערמי", by:"נועה גרנות", level:"yes", text:"מתאים מאוד לגוף. עוזר ומתנדב הרבה למשימות, חברתי ואחראי."},
+  {on:"יעקב לב", by:"עילי בלוססקי", level:"yes", text:"חוסן אישי ומוטיבציה גבוהה, נוכחות חברתית מיטיבה, יוזמה ומנהיגות, אותנטיות ויושרה. ממליץ ללא כל סייג."},
+  {on:"יסמין כהן", by:"עילי בלוססקי", level:"yes", text:"מצוינות לימודית, מודעות עצמית ושאיפה להתקדמות, אותנטיות ויושרה. הצטרפותה תהיה מהלך מפרה."},
+  {on:"אבישי מוקיטים", by:"נאור דנין", level:"yes", text:"נער מתוק עם מוטיבציה גבוהה. הוכיח עצמו בהובלת השבת הישראלית, מקפיד על ניהול זמנים ומשמעת."},
+  {on:"מאיה ליבנה", by:"נאור דנין", level:"yes", text:"חיובית, אנרגטית, פיקחית ויצירתית. מחויבת מאוד, הובילה תהליכים קבוצתיים. לפעמים מתקשה בהאצלת סמכויות, אך פתוחה ללמידה."},
+  {on:"מאיה ליבנה", by:"נאור דנין", level:"yes", text:"מאמין בה מאוד. יש לה יכולות אדירות ופוטנציאל עצום, לצד מורכבות שאולי יושבת עם ילדותיות מסוימת."},
+  {on:"צופיה רבינוביץ", by:"לירן דגן", level:"yes", text:"מנהיגה אמיתית, רואה את הטוב בזולת, מחפשת לעשות צדק, עושה בשביל הקבוצה. יש לה גם מחסום הדרכה בבני עקיבא."},
+  {on:"רומי זגורי", by:"לירן דגן", level:"maybe", text:"יש הרבה מוטיבציה אבל מודעות עצמית נמוכה. לא באמת מסתדרת חברתית, חוסר מודעות תקשורתית. אם היא רוצה לנסות — זו זכותה המלאה."},
+  {on:"אולי חדד", by:"עילי בלוססקי", level:"yes", text:"בגרות ורצינות, המשרה ביטחון. התמדה בלימודים ובהישגים. מנהיגות מקצועית בימאות. אמין מאוד ובעל יכולת הקשבה. ממליץ בחום."},
+  {on:"רפאל דינקו", by:"עילי בלוססקי", level:"yes", text:"'האור של הקבוצה' — שמחת חיים, הומור, אנרגיה חיובית. חוסן ומסוגלות, צמיחה ברגישות. יש אתגרים של עקביות, אך הפוטנציאל גדול."},
+  {on:"בייקין מישל", by:"ארטיום צפוב", level:"yes", text:"רצינית, אחראית ובעלת מחויבות גבוהה. ערכית, מנומסת ובעלת גישה חיובית. רוח התנדבותית בולטת."},
+  {on:"מישל ביקין", by:"קרן חיים", level:"yes", text:"חרוצה, חכמה, טובת לב. יש לה יכולת לסחוף קבוצה. יצירתית ומעבירה מידע מדהים. הילדה המושלמת להיות מובילה."},
+  {on:"אלי יורן", by:"איתי דליצקי", level:"yes", text:"רצינית, אחראית ובוגרת — מסוגלת להוביל. יש קושי בתסכול מול קבוצה, אבל יכולה ללמוד להתנהל איתו עם הזמן."},
+  {on:"עמרם אבנר", by:"איתי דליצקי", level:"yes", text:"נער רגיש ואחראי, בעל יכולות מנהיגות שקטה. מתאים ביותר!"},
+  {on:"ליאל נבילציה", by:"איתי דליצקי", level:"maybe", text:"תהיה טובה באחד על אחד. קצת חושש מהעמידה מול כל הקבוצה — סיטואציות שיכולות להלחיץ אותה."},
+  {on:"יהב אריאלי", by:"איתי דליצקי", level:"yes", text:"יכולות מנהיגות מצוינות! יכול לפתח את הגוף ולהיתרם ממנו רבות."},
+  {on:"שגב ערמי", by:"איתי דליצקי", level:"yes", text:"חניך לדוגמה! הרבה יכולים ללמוד ממנו. חשוב שיהיה במרכז השפעה על צעירים ממנו."},
+  {on:"דביר מעוז", by:"איתי דליצקי", level:"yes", text:"יכולות הדרכה ומוטיבציה גבוהות מאוד!"},
+  {on:"דביר מעוז", by:"איתי דליצקי", level:"yes", text:"חניך בעל מוטיבציה גבוהה ויכולות הדרכה מעולות!"},
+  {on:"אלרואי שטרית", by:"לירן דגן", level:"yes", text:"ילד אחראי ובוגר, רגיש, קשוב, פעיל ועם הרבה מוטיבציה. אין לי ספק שיתרום."},
+  {on:"אביחי גרינברג", by:"איתי דליצקי", level:"yes", text:"אחראי ובעל מוטיבציה, חניך פעיל ולדוגמה."},
+  {on:"אדוה שדה", by:"נאור דנין", level:"yes", text:"אין כמו אדוה — רגישה, חכמה, אחראית, יסודית. בעיני אם תרצה גם תנהיג את הגוף בהמשך."},
+  {on:"מיכאל שמיר", by:"עילי בלוססקי", level:"yes", text:"שיפור ניכר באמינות ותפקוד. ערך החברות ועזרה לזולת. זיקה למנהיגות. מגיע לגוף עם מוטיבציה גבוהה לשינוי ו'נפש במקום הנכון'."},
+  {on:"לירם נמר", by:"נאור דנין", level:"yes", text:"לב טהור, ילד שכולו כוונות טובות. נפתח עם הזמן ובעל יכולות יצירתיות ובינאישיות מופלאות."},
+  {on:"איתמר דוידוב", by:"נאור דנין", level:"maybe", text:"בתקופה מעולה ועושה שינוי חיובי. יש לו המון מה לתרום, אך היו מספר אירועים מדאיגים. אני ממליץ, אבל יש קול מהוסס."},
+  {on:"איתמר דוידוב", by:"ירדן בלומנפלד", level:"yes", text:"עבר תהליך ממש טוב בזמן האחרון. מגיעה לו הזדמנות, ובעל מוטיבציה גבוהה."},
+  {on:"מאיה מורנו", by:"עילי בלוססקי", level:"yes", text:"מצוינות ומשמעת עצמית גבוהה, פוטנציאל מנהיגות שקטה. גוף המובילים יהיה עבורה מנוף לצמיחה."},
+  {on:"אריאל קיסוס", by:"רועי נמר", level:"yes", text:"חניך בעל מידות וערכים, כריזמה, אהוב על ידי חבריו, פעיל מאוד ובעל לב ענק."},
+  {on:"נועה ערד", by:"נאור דנין", level:"yes", text:"נערה מהממת, מיוחדת, עם אנרגיות שמזיזות הרים. לב זהב. הוכיחה שמסוגלת לעמוד בכל הדרישות. תהיה אחת הבולטות בגוף."},
+  {on:"מאיה קליינר", by:"נאור דנין", level:"yes", text:"מאיה מושלמת. הכי טובה בכל דבר שנוגעת בו, אהובה ומוערכת, מבריקה, קלילה, מצוינת ויסודית. מקווה שתהיה ראש הגוף."},
+  {on:"מאור ארונוב", by:"לירן דגן", level:"no", text:"אומנם עושה התקדמות טובה, אך אינו מתאים במצבו הנוכחי להוביל. תגובות ילדותיות, לא שולט בלשונו, חוסר יכולת לייצר קשרים בריאים באופן פעיל."},
+  {on:"אברהם", by:"רותם לוי", level:"yes", text:"ילד אחראי ומתחשב. חושבת שיהיה מוביל מעולה ותוספת מדהימה לגוף."},
+  {on:"מאור", by:"אדלינה אסולין", level:"yes", text:"עשה תהליך עמוק וגדול במהלך השנה, מנסה להוכיח את עצמו בכל מקום. מקום בגוף המובילים יתן לו ביטחון ויעזור בהתפתחות האישית."},
+  {on:"מאור אהרונוב", by:"נטלי סלע", level:"yes", text:"ילד טוב עם כוונות טובות. עושה דרך ומתבגר. גוף המובילים יוכל לבגר אותו ולעצב אותו עם ערכים של מנהיג."},
+  {on:"אדית סלע", by:"רועי נמר", level:"yes", text:"חניכה טובת לב, אינטליגנטית. אמנם שקטה, אך אין לי ספק שתגדל לתוך התפקיד. דמות מובילה קלאסית בכפר."},
+  {on:"אברהם ג'יעאן", by:"איתי דליצקי", level:"yes", text:"חניך חיובי מאוד, רגיש ובעל חוש הומור."},
+];
+
+// Normalize name for matching
+function normName(n) {
+  if (!n) return '';
+  return n.trim().replace(/\s+/g,' ')
+    .replace(/['"׳']/g,'')
+    .replace(/ג׳|ג'|ג'/g,'ג')
+    .replace(/מישל בייקין|בייקין מישל|מישל ביקין/gi, 'מישל בייקין')
+    .replace(/מאור ארונוב|מאור אהרונוב|מאור/gi, 'מאור ארונוב')
+    .replace(/אברהם $|^אברהם$/,'אברהם געאן')
+    .replace(/אלרואי שיטרית|אלרואי שטרית/gi,'אלרואי שיטרית')
+    .replace(/ליאל נביליצה|ליאל נבילציה/gi,'ליאל נביליצה')
+    .replace(/עמרם אבנר|עמרם נתן אבנר/gi,'עמרם נתן אבנר')
+    .replace(/אדוה שדה|אדווה שדה/gi,'אדווה שדה')
+    .toLowerCase();
+}
+
+function getRecsFor(candName) {
+  const cn = normName(candName);
+  return RECS_RAW.filter(r => normName(r.on) === cn || normName(r.on).includes(cn.split(' ')[0]));
+}
+
+/* ─────────── STATE ─────────── */
+let currentView = 'candidates';
+let currentFilter = 'all';
+let searchTerm = '';
+
+/* ─────────── SWITCH VIEW ─────────── */
+function switchView(view, btn) {
+  currentView = view;
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+/* ─────────── FILTER ─────────── */
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function doSearch() {
+  searchTerm = document.getElementById('searchBox').value.trim();
+  render();
+}
+
+function matchesFilter(c) {
+  const recs = getRecsFor(c.name);
+  if (currentFilter === 'rec' && recs.length === 0) return false;
+  if (currentFilter === 'norec' && recs.length > 0) return false;
+  if (searchTerm && !c.name.includes(searchTerm)) return false;
+  return true;
+}
+
+/* ─────────── RENDER ─────────── */
+function render() {
+  renderStats();
+  if (currentView === 'candidates') renderCandidates();
+  else if (currentView === 'recs') renderRecs();
+  else renderCombined();
+}
+
+function renderStats() {
+  const recsOnCands = CANDIDATES.map(c => getRecsFor(c.name));
+  let yes=0, maybe=0, no=0;
+  CANDIDATES.forEach((c,i) => {
+    const recs = recsOnCands[i];
+    const levels = recs.map(r=>r.level);
+    if (levels.includes('no')) no++;
+    else if (levels.includes('maybe')) maybe++;
+    else if (levels.includes('yes')) yes++;
+  });
+  document.getElementById('stat-recs-yes').textContent = yes;
+  document.getElementById('stat-recs-maybe').textContent = maybe;
+  document.getElementById('stat-recs-no').textContent = no;
+}
+
+/* ── VIEW 1 ── */
+function renderCandidates() {
+  const grid = document.getElementById('grid-candidates');
+  grid.innerHTML = '';
+  CANDIDATES.filter(matchesFilter).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'cand-card';
+    el.onclick = () => openModal(c);
+    el.innerHTML = `
+      <div class="card-top">
+        <div class="num-badge">${c.id}</div>
+        <div class="avatar" style="background:${c.color};color:${c.tc}">${c.init}</div>
+        <div>
+          <div class="cand-name">${c.name}</div>
+          <div class="cand-date">${c.date}</div>
+        </div>
+      </div>
+      <div class="tags">
+        ${c.tags.map((t,i)=>`<span class="tag${i===0?' hi':''}">${t}</span>`).join('')}
+      </div>
+      <div class="quote">${c.why.length > 100 ? c.why.slice(0,100)+'…' : c.why}</div>
+      <div class="click-hint">לחץ לצפייה בטופס המלא</div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+/* ── MODAL ── */
+function openModal(c) {
+  const header = document.getElementById('modalHeader');
+  const body = document.getElementById('modalBody');
+
+  header.innerHTML = `
+    <div class="modal-num">${c.id}</div>
+    <div class="modal-avatar" style="background:${c.color};color:${c.tc}">${c.init}</div>
+    <div>
+      <div class="modal-name">${c.name}</div>
+      <div class="modal-date">${c.date}</div>
+    </div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  `;
+
+  const QUESTIONS = [
+    { q: "מדוע את/ה מעוניינ/ת להיות מוביל/ה בגוף?", a: c.why },
+    { q: "מהו מוביל קבוצה טוב בעינייך?", a: c.good_leader },
+    { q: "מה הערך המוסף שתוכל להעניק לחניכים?", a: c.value },
+    { q: "מה תהיה התרומה הייחודית שלך לגוף?", a: c.unique },
+  ];
+  if (c.notes && c.notes.trim() && c.notes !== 'אין' && c.notes !== 'אין לי' && c.notes !== 'לא תודה') {
+    QUESTIONS.push({ q: "הערות ותוספות", a: c.notes });
+  }
+
+  body.innerHTML = `
+    ${QUESTIONS.map(item => `
+      <div class="modal-section">
+        <div class="modal-q">${item.q}</div>
+        <div class="modal-a">${item.a || '<span style="color:var(--muted);font-style:italic">לא מולא</span>'}</div>
+      </div>
+    `).join('')}
+    <div class="modal-tags">
+      ${c.tags.map((t,i)=>`<span class="tag${i===0?' hi':''}">${t}</span>`).join('')}
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Also close on Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+/* ── VIEW 2: RECS grouped by candidate ── */
+function renderRecs() {
+  const grid = document.getElementById('grid-recs');
+  grid.innerHTML = '';
+  // group recs by candidate
+  const groups = {};
+  RECS_RAW.forEach(r => {
+    const k = r.on.trim();
+    if (!groups[k]) groups[k] = [];
+    groups[k].push(r);
+  });
+  Object.entries(groups).forEach(([name, recs]) => {
+    // match to candidate
+    const cand = CANDIDATES.find(c => normName(c.name) === normName(name) || normName(name).includes(normName(c.name).split(' ')[0]));
+    // filter
+    const mockCand = cand || {name, color:'rgba(100,100,100,0.15)', tc:'#999', init:name[0]||'?'};
+    if (searchTerm && !mockCand.name.includes(searchTerm) && !name.includes(searchTerm)) return;
+
+    const el = document.createElement('div');
+    el.className = 'rec-card';
+    const overallLevel = recs.some(r=>r.level==='no') ? 'no' : recs.some(r=>r.level==='maybe') ? 'maybe' : 'yes';
+    const levelLabel = {'yes':'ממליץ מאוד','maybe':'לא בטוח','no':'לא ממליץ'}[overallLevel];
+
+    el.innerHTML = `
+      <div class="rec-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar" style="background:${mockCand.color||'rgba(100,100,100,0.15)'};color:${mockCand.tc||'#999'};width:38px;height:38px;font-size:13px">${mockCand.init||name[0]}</div>
+          <div class="rec-name">${cand ? cand.name : name}</div>
+        </div>
+        <span class="rec-level ${overallLevel}">${levelLabel}</span>
+      </div>
+      <div class="rec-chips">
+        ${recs.map(r => `
+          <div class="rec-chip">
+            <div class="rec-chip-top">
+              <span class="recommender">✦ ${r.by}</span>
+              <span class="rec-level ${r.level}">${{'yes':'ממליץ מאוד','maybe':'לא בטוח','no':'לא ממליץ'}[r.level]}</span>
+            </div>
+            <div class="rec-text">${r.text}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+/* ── VIEW 3: COMBINED ── */
+function renderCombined() {
+  const list = document.getElementById('grid-combined');
+  list.innerHTML = '';
+  CANDIDATES.filter(matchesFilter).forEach(c => {
+    const recs = getRecsFor(c.name);
+    const overallLevel = recs.length === 0 ? null : recs.some(r=>r.level==='no') ? 'no' : recs.some(r=>r.level==='maybe') ? 'maybe' : 'yes';
+    const levelLabel = {'yes':'ממליץ מאוד','maybe':'לא בטוח','no':'לא ממליץ'};
+
+    const card = document.createElement('div');
+    card.className = 'combo-card';
+    card.innerHTML = `
+      <div class="combo-header" onclick="toggleCombo(this.parentElement)">
+        <div class="combo-num">${c.id}</div>
+        <div class="combo-avatar" style="background:${c.color};color:${c.tc}">${c.init}</div>
+        <div class="combo-name-area">
+          <div class="combo-name">${c.name}</div>
+          <div class="combo-date">${c.date}</div>
+        </div>
+        <div class="combo-badges">
+          ${recs.length > 0
+            ? `<span class="badge-recs">${recs.length} המלצות · <span class="rec-level ${overallLevel}" style="background:none;padding:0;font-size:12px">${levelLabel[overallLevel]}</span></span>`
+            : `<span class="badge-norecs">אין המלצות</span>`
+          }
+        </div>
+        <div class="chevron">▾</div>
+      </div>
+      <div class="combo-body">
+        <!-- LEFT: Self form -->
+        <div class="combo-section">
+          <div class="section-label">טופס מועמד</div>
+          <div class="form-field">
+            <div class="form-q">מדוע אני מעוניין להיות מוביל?</div>
+            <div class="form-a">${c.why}</div>
+          </div>
+          <div class="form-field">
+            <div class="form-q">מהו מוביל קבוצה טוב בעיניי?</div>
+            <div class="form-a">${c.good_leader}</div>
+          </div>
+          <div class="form-field">
+            <div class="form-q">הערך המוסף שלי לחניכים?</div>
+            <div class="form-a">${c.value}</div>
+          </div>
+          <div class="form-field">
+            <div class="form-q">התרומה הייחודית שלי לגוף?</div>
+            <div class="form-a">${c.unique}</div>
+          </div>
+          <div class="tags" style="margin-top:10px">
+            ${c.tags.map((t,i)=>`<span class="tag${i===0?' hi':''}">${t}</span>`).join('')}
+          </div>
+        </div>
+        <!-- RIGHT: Recommendations -->
+        <div class="combo-section">
+          <div class="section-label">המלצות צוות</div>
+          ${recs.length === 0
+            ? `<div class="no-recs-note">טרם הוגשה המלצה על מועמד זה.</div>`
+            : recs.map(r=>`
+              <div class="combo-rec">
+                <div class="combo-rec-top">
+                  <div class="combo-rec-name">✦ ${r.by}</div>
+                  <span class="rec-level ${r.level}">${levelLabel[r.level]}</span>
+                </div>
+                <div class="combo-rec-text">${r.text}</div>
+              </div>
+            `).join('')
+          }
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function toggleCombo(card) {
+  card.classList.toggle('open');
+}
+
+/* ─────────── INIT ─────────── */
+render();
+</script>
+</body>
+</html>
